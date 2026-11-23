@@ -1,0 +1,21 @@
+fun work(n) {
+  var total = 0;
+
+  for (var i = 0; i < n; i = i + 1) {
+    total = total + (i < n / 2 ? 1 : 2);
+  }
+
+  return total;
+}
+
+// warm up first
+work(10000);
+
+for (var sample = 1; sample <= 5; sample = sample + 1) {
+  var start = clock();
+  var result = work(2000000);
+  var elapsed = clock() - start;
+
+  print result;
+  print elapsed;
+}

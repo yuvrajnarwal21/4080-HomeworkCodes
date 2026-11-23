@@ -1,0 +1,51 @@
+fun add(a, b) {
+  return a + b;
+}
+
+fun factorial(n) {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}
+
+fun twice(fn, value) {
+  return fn(value) + fn(value);
+}
+
+fun square(n) {
+  return n * n;
+}
+
+fun nothing() {
+  return;
+}
+
+print add(3, 4);
+print factorial(6);
+print twice(square, 3);
+print nothing();
+
+print sqrt(81);
+print abs(-12.5);
+print length("hello");
+print clock() >= 0;
+
+fun checkLoops() {
+  var total = 0;
+
+  for (var i = 0; i < 5; i = i + 1) {
+    switch (i) {
+      case 0: {
+        var temp = "skip";
+        continue;
+      }
+      default:
+        total = total + i;
+    }
+  }
+
+  const extra = 5;
+  return total + extra;
+}
+
+print checkLoops();
+print "passed";

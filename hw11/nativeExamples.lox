@@ -1,0 +1,14 @@
+fun distance(x, y) {
+  return sqrt(x * x + y * y);
+}
+
+fun difference(a, b) {
+  return abs(a - b);
+}
+
+print distance(3, 4);
+print difference(18, 25);
+
+var password = "loxrocks";
+if (length(password) >= 8) print "long enough";
+else print "too short";
