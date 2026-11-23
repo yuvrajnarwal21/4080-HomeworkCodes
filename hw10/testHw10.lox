@@ -1,0 +1,75 @@
+// local scope and shadowing
+var name = "outside";
+{
+  var name = "inside";
+  const amount = 10;
+  print name;
+  print amount;
+}
+print name;
+
+// global const
+const limit = 4;
+print limit;
+
+// continue still runs the for loop's increment
+for (var i = 0; i < limit; i = i + 1) {
+  {
+    var saved = i;
+    if (saved == 1) continue;
+    print saved;
+  }
+}
+
+// continue inside a while loop
+var n = 0;
+while (n < 3) {
+  n = n + 1;
+  if (n == 2) continue;
+  print n;
+}
+
+// first matching case runs, then we're done
+switch (2) {
+  case 1:
+    print "wrong";
+  case 2:
+    print "matched";
+  case 3:
+    print "wrong";
+  default:
+    print "wrong";
+}
+
+switch (99) {
+  case 1:
+    print "wrong";
+  default:
+    print "default";
+}
+
+// continue has to clean up the switch value and nested locals
+for (var i = 0; i < 3; i = i + 1) {
+  switch (i) {
+    case 0: {
+      var temp = "skip this";
+      continue;
+    }
+    default:
+      print i;
+  }
+}
+
+// the inner continue should only affect the inner loop
+for (var a = 0; a < 2; a = a + 1) {
+  for (var b = 0; b < 3; b = b + 1) {
+    if (b == 1) continue;
+    print a * 10 + b;
+  }
+}
+
+// the right side shouldn't run here
+print false and missing;
+print true or missing;
+
+print "passed";
