@@ -1,0 +1,39 @@
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+
+// the chapter's original header
+typedef struct OriginalObj {
+  enum {
+    HEADER_STRING,
+    HEADER_FUNCTION,
+    HEADER_NATIVE,
+    HEADER_CLOSURE,
+    HEADER_UPVALUE
+  } type;
+  bool isMarked;
+  struct OriginalObj* next;
+} OriginalObj;
+
+// smaller fields don't always mean a smaller struct
+typedef struct SmallFieldsObj {
+  uint8_t flags;
+  struct SmallFieldsObj* next;
+} SmallFieldsObj;
+
+// another option: put the type and mark in the pointer's low bits
+typedef struct TaggedObj {
+  uintptr_t nextAndFlags;
+} TaggedObj;
+
+int main(void) {
+  printf("type field: %zu bytes\n", sizeof(((OriginalObj*)0)->type));
+  printf("mark field: %zu bytes\n", sizeof(bool));
+  printf("next pointer: %zu bytes\n", sizeof(OriginalObj*));
+  printf("original header: %zu bytes\n", sizeof(OriginalObj));
+  printf("next starts at byte: %zu\n", offsetof(OriginalObj, next));
+  printf("small fields header: %zu bytes\n", sizeof(SmallFieldsObj));
+  printf("tagged header: %zu bytes\n", sizeof(TaggedObj));
+  return 0;
+}

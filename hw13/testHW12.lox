@@ -1,0 +1,89 @@
+// separate counters should keep separate variables
+fun makeCounter(start) {
+  var count = start;
+
+  fun next() {
+    count = count + 1;
+    return count;
+  }
+
+  return next;
+}
+
+var first = makeCounter(0);
+var second = makeCounter(10);
+
+print first();
+print first();
+print second();
+
+// these two closures should share the same variable
+var getShared;
+var setShared;
+
+fun setup() {
+  var value = 5;
+
+  fun get() {
+    return value;
+  }
+
+  fun set(next) {
+    value = next;
+  }
+
+  getShared = get;
+  setShared = set;
+}
+
+setup();
+setShared(99);
+print getShared();
+
+// capture through another function
+fun outer() {
+  var message = "still here";
+
+  fun middle() {
+    fun inner() {
+      return message;
+    }
+    return inner;
+  }
+
+  return middle;
+}
+
+print outer()()();
+
+// each iteration gets its own loop variable
+var loopFirst;
+var loopSecond;
+
+for (var i = 0; i < 2; i = i + 1) {
+  fun remember() {
+    return i;
+  }
+
+  if (i == 0) {
+    loopFirst = remember;
+    continue;
+  }
+
+  loopSecond = remember;
+}
+
+print loopFirst();
+print loopSecond();
+
+// local recursion still works after the outer function returns
+fun makeFactorial() {
+  fun factorial(n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+  }
+  return factorial;
+}
+
+print makeFactorial()(6);
+print "passed";

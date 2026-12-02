@@ -1,0 +1,50 @@
+fun counter(start) {
+  var value = start;
+
+  fun next() {
+    value = value + 1;
+    return value;
+  }
+
+  return next;
+}
+
+var saved = counter(40);
+
+var first;
+var second;
+
+for (var i = 0; i < 2; i = i + 1) {
+  fun read() {
+    return i;
+  }
+
+  if (i == 0) {
+    first = read;
+    continue;
+  }
+
+  second = read;
+}
+
+// self captures itself, so this leaves an unreachable cycle
+fun makeCycle() {
+  fun self() {
+    return self;
+  }
+
+  return nil;
+}
+
+for (var n = 0; n < 2000; n = n + 1) {
+  var unused = counter(n);
+  makeCycle();
+  var text = "garbage" + " collection";
+}
+
+print saved();
+print saved();
+print first();
+print second();
+print "garbage" + " collection";
+print "passed";

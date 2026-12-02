@@ -1,0 +1,35 @@
+fun vector(x, y) {
+  fun getX() {
+    return x;
+  }
+
+  fun getY() {
+    return y;
+  }
+
+  fun add(other) {
+    return vector(x + other("x")(), y + other("y")());
+  }
+
+  // asking for a method gives back the function
+  fun method(name) {
+    if (name == "x") return getX;
+    if (name == "y") return getY;
+    if (name == "add") return add;
+    return nil;
+  }
+
+  return method;
+}
+
+var a = vector(2, 3);
+var b = vector(4, 5);
+var c = a("add")(b);
+
+// adding creates a third vector without changing the first two
+print a("x")();
+print a("y")();
+print b("x")();
+print b("y")();
+print c("x")();
+print c("y")();
